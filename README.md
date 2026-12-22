@@ -1,37 +1,39 @@
-# Reisekosten mit MEAK
+# Travel expenses with MEAK
 
-Eine Dienstreise erfassen, Belege hochladen und die Abrechnung zur Genehmigung einreichen. Zwei Browser zeigen, wie die Entscheidung ohne erneutes Laden bei der reisenden Person ankommt.
+Record a business trip, upload receipts and submit an expense report for approval. Open a second browser as the manager to see how the traveler receives a decision without reloading the page. The example uses [MEAK Boot 0.5.0](https://meak.dev/) and has a German interface.
 
-![Annas Reisen mit Entwurf, eingereichter und genehmigter Abrechnung](docs/reisekosten.png)
+![Anna’s trips with draft, submitted and approved expense reports](docs/reisekosten.png)
 
-## Lokal starten
+## Run locally
 
-Du brauchst ein JDK 25. Der Gradle Wrapper liegt bei. Setze beim ersten Start ein eigenes Demo-Passwort, zum Beispiel in Bash oder Zsh.
+Install JDK 25. The repository includes the Gradle wrapper. On first start, choose a password for the demo accounts. In Bash or Zsh, run the following commands and enter the password when `read` waits for input.
 
 ```sh
 read -s REISEKOSTEN_DEMO_PASSWORD
-export REISEKOSTEN_DEMO_PASSWORD
-./gradlew meakRun
+REISEKOSTEN_DEMO_PASSWORD="$REISEKOSTEN_DEMO_PASSWORD" ./gradlew meakRun
+unset REISEKOSTEN_DEMO_PASSWORD
 ```
 
-1. Öffne [Meine Reisen](http://localhost:8080/trips.html) als **anna**. Über „Neue Reise“ legst du einen Entwurf an. Öffne die Reise und erfasse eine Ausgabe mit einem fiktiven PDF-, PNG- oder JPEG-Beleg bis 5 MiB. Reiche die Reise ein.
-2. Öffne in einem privaten Browserfenster als **vera** die [Genehmigungen](http://localhost:8080/genehmigungen.html). Lehne die Reise mit einer Begründung ab. Anna kann sie korrigieren und erneut einreichen. Genehmige sie anschließend.
-3. Filtere als Anna die [Übersicht](http://localhost:8080/uebersicht.html) nach Monat und Status. Für die Monatssumme zählt das Belegdatum. Für die Beispieldaten wähle November oder Dezember 2026.
-4. **ben** hat eine eigene Reiseliste und sieht Annas Entwürfe nicht.
+## Try the approval workflow
 
-Nur für lokale Demos mit fiktiven Daten. Alle drei Konten teilen das Startpasswort. Vorhandene Passwörter bleiben beim Neustart erhalten. H2-Daten und Belegdateien liegen unter `data/`. Halte diesen Ordner privat. Die Demo ersetzt keine produktive Belegablage oder Benutzerverwaltung.
+1. Sign in as **anna** on [Meine Reisen](http://localhost:8080/trips.html) (My trips). Choose **Neue Reise** to create a draft. Open the trip and add an expense with a fictional PDF, PNG or JPEG receipt of up to 5 MiB. Select **Ausgabe speichern** to save the expense, then **Zur Genehmigung einreichen** to submit the report. Leave Anna’s window open.
+2. In a private browser window, sign in as **vera** on [Genehmigungen](http://localhost:8080/genehmigungen.html) (Approvals). Choose **Ablehnen** to reject the report and give a reason. Switch back to Anna’s window, correct the report and resubmit it. As Vera, choose **Genehmigen** to approve it.
+3. As Anna, filter the [Übersicht](http://localhost:8080/uebersicht.html) (Overview) by month and status. Monthly totals use the receipt date. Choose November or December 2026 to see the sample expenses.
+4. Sign in as **ben** to verify that he has his own trip list and cannot see Anna’s drafts.
 
-## Was der Code zeigt
+## Code guide
 
-- [TripFormFrontlet](src/main/java/de/example/reisekosten/trip/TripFormFrontlet.java) bindet das Formular. [TripMapper](src/main/java/de/example/reisekosten/trip/TripMapper.java) übernimmt mit MapStruct nur bearbeitbare Felder.
-- [TripServiceImpl](src/main/java/de/example/reisekosten/trip/TripServiceImpl.java) prüft Eigentümer, Status, Reisezeitraum und Belege. [TripRepository](src/main/java/de/example/reisekosten/trip/TripRepository.java) filtert per SQL.
-- [ApprovalListFrontlet](src/main/java/de/example/reisekosten/trip/ApprovalListFrontlet.java) benötigt die Managerrolle. Refresh-Events aktualisieren die offenen Listen.
-- [TripsPageTest](src/test/java/de/example/reisekosten/trip/TripsPageTest.java) prüft die Oberfläche und die Trennung der Konten mit einer H2-Datenbank im Arbeitsspeicher.
+- [TripFormFrontlet](src/main/java/de/example/reisekosten/trip/TripFormFrontlet.java) binds the form. [TripMapper](src/main/java/de/example/reisekosten/trip/TripMapper.java) uses MapStruct to copy only editable fields.
+- [TripServiceImpl](src/main/java/de/example/reisekosten/trip/TripServiceImpl.java) checks ownership, status, trip dates and receipts. [TripRepository](src/main/java/de/example/reisekosten/trip/TripRepository.java) filters records in SQL.
+- [ApprovalListFrontlet](src/main/java/de/example/reisekosten/trip/ApprovalListFrontlet.java) requires the manager role. Refresh events update the lists in open browsers.
+- [TripsPageTest](src/test/java/de/example/reisekosten/trip/TripsPageTest.java) tests the user interface and account isolation with an in-memory H2 database.
 
-## Prüfen
+## Validate and test
 
 ```sh
 ./gradlew meakValidate test
 ```
 
-Gebaut mit [MEAK Boot 0.5.0](https://meak.dev/).
+## Scope and local data
+
+Use fictional records and receipts only. All three demo accounts share the initial password. Existing passwords survive restarts. Keep the H2 database and receipt files under `data/` private. A production deployment would need its own user management and receipt storage policies.
