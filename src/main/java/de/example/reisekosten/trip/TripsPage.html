@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:m="https://meak.dev/xsd">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meine Reisen · Reisekosten</title>
+    <link rel="stylesheet" href="/css/app.css"/>
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">Reisekosten</div>
+    <nav>
+        <a href="/trips.html" class="active">Meine Reisen</a>
+        <a href="/uebersicht.html">Übersicht</a>
+        <a href="/genehmigungen.html" m:if="isUserInRole('MANAGER')">Genehmigungen</a>
+    </nav>
+    <div class="user">Angemeldet als <strong>${user}</strong> <button class="btn small" m:logout="">Abmelden</button></div>
+</header>
+<main class="container">
+    <m:frontlet-container container-id="trip" default-frontlet="TripListFrontlet"/>
+</main>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<div xmlns:m="https://meak.dev/xsd" class="card">
+    <div class="card-head">
+        <h1>Zur Genehmigung eingereicht</h1>
+        <span class="badge s-EINGEREICHT" id="pending-count">${size(items)} offen</span>
+    </div>
+
+    <p m:if="isEmpty(items)" class="empty">Keine offenen Reisen. Gut gemacht.</p>
+
+    <article m:repeat="item:items" class="approval" id="approval-${item.id}">
+        <header class="approval-head">
+            <div>
+                <div class="trip-title"><span id="owner-${item.id}">${item.owner}</span> · ${item.destination}</div>
+                <div class="trip-meta">${item.purpose} · ${item.period}</div>
+            </div>
+            <div class="amount">${item.total}</div>
+        </header>
+
+        <table class="expenses">
+            <thead><tr><th>Belegdatum</th><th>Kategorie</th><th class="num">Betrag</th><th>Beleg</th></tr></thead>
+            <tbody>
+            <tr m:repeat="e:item.expenses">
+                <td>${e.date}</td>
+                <td>${e.category}</td>
+                <td class="num">${e.amount}</td>
+                <td><a class="receipt" href="${e.receiptUri}" download="${e.receiptName}" target="_blank">${e.receiptName}</a></td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div class="actions">
+            <button id="approve-${item.id}" class="btn primary" m:action="approve">
+                <m:parameter name="id" value="${item.id}"/>Genehmigen
+            </button>
+            <button id="reject-${item.id}" class="btn danger" m:frontlet="RejectFrontlet" m:target-container="approval">
+                <m:parameter name="id" value="${item.id}"/>Ablehnen …
+            </button>
+        </div>
+    </article>
+</div>

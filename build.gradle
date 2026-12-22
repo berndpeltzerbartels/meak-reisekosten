@@ -1,0 +1,23 @@
+plugins {
+    id 'java'
+    id 'dev.meak.plugin' version '0.5.0'
+}
+
+repositories {
+    mavenCentral()
+}
+
+java { toolchain { languageVersion = JavaLanguageVersion.of(25) } }
+
+dependencies {
+    implementation 'dev.meak:meak-boot'
+    runtimeOnly 'org.slf4j:slf4j-simple:2.0.9'
+    implementation 'org.mapstruct:mapstruct:1.6.3'
+    annotationProcessor 'org.mapstruct:mapstruct-processor:1.6.3'
+    implementation 'dev.meak:meak-sql'
+    implementation 'dev.meak:meak-authentication'
+    implementation 'dev.meak:meak-local-credentials-sql'
+    runtimeOnly 'com.h2database:h2:2.2.224'
+}
+
+test { useJUnitPlatform() }

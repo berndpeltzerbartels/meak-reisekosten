@@ -1,0 +1,32 @@
+<div xmlns:m="https://meak.dev/xsd" class="card narrow">
+    <h2>Reisedaten</h2>
+    <m:form binding="trip">
+        <m:global-messages/>
+        <label for="destination">Ziel</label>
+        <input id="destination" type="text" m:binding="destination" maxlength="254" placeholder="z. B. Hamburg"/>
+        <m:message message-for="destination"/>
+
+        <label for="purpose">Anlass</label>
+        <input id="purpose" type="text" m:binding="purpose" maxlength="254" placeholder="z. B. Kundentermin"/>
+        <m:message message-for="purpose"/>
+
+        <div class="grid-2">
+            <div>
+                <label for="startDate">Reisebeginn</label>
+                <input id="startDate" type="date" m:binding="startDate"/>
+                <m:message message-for="startDate"/>
+            </div>
+            <div>
+                <label for="endDate">Reiseende</label>
+                <input id="endDate" type="date" m:binding="endDate"/>
+                <m:message message-for="endDate"/>
+            </div>
+        </div>
+        <p class="hint">Eintägige Reisen: Reisebeginn und Reiseende sind gleich.</p>
+
+        <div class="actions">
+            <button id="save" type="submit" class="btn primary" m:action="save">Speichern</button>
+            <button id="cancel" type="button" class="btn" m:action="cancel">Abbrechen</button>
+        </div>
+    </m:form>
+</div>

@@ -1,0 +1,98 @@
+<div xmlns:m="https://meak.dev/xsd" class="card">
+    <div class="card-head">
+        <button id="back" class="btn" m:action="back">← Zurück zur Übersicht</button>
+        <button id="edit" class="btn" m:if="trip.editable" m:frontlet="TripFormFrontlet" m:target-container="trip">
+            <m:parameter name="id" value="${trip.id}"/>Reise bearbeiten
+        </button>
+    </div>
+
+    <div class="trip-hero">
+        <div>
+            <h1 id="detail-destination">${trip.destination}</h1>
+            <div class="trip-meta">${trip.purpose} · ${trip.period}</div>
+        </div>
+        <div class="hero-side">
+            <span class="badge s-${trip.status}" id="detail-status">${trip.statusLabel}</span>
+            <div class="total">Summe <strong id="detail-total">${trip.total}</strong></div>
+        </div>
+    </div>
+
+    <div class="notice bad" m:if="trip.rejected">
+        <strong>Abgelehnt.</strong> Begründung: <span id="rejection-note">${trip.decisionNote}</span>
+        <div>Bitte korrigieren Sie die Reise und reichen Sie sie erneut ein.</div>
+    </div>
+    <div class="notice ok" m:if="trip.status == 'GENEHMIGT'">Die Reise ist genehmigt.</div>
+    <div class="notice info" m:if="trip.status == 'EINGEREICHT'">Die Reise wartet auf die Genehmigung.</div>
+
+    <h2>Ausgaben</h2>
+    <p m:if="isEmpty(trip.expenses)" class="empty">Noch keine Ausgaben erfasst.</p>
+    <table m:if="notEmpty(trip.expenses)" class="expenses">
+        <thead>
+        <tr><th>Belegdatum</th><th>Kategorie</th><th class="num">Betrag</th><th>Beleg</th><th></th></tr>
+        </thead>
+        <tbody>
+        <tr m:repeat="e:trip.expenses" id="expense-${e.id}">
+            <td>${e.date}</td>
+            <td>${e.category}</td>
+            <td class="num amount-cell">${e.amount}</td>
+            <td><a class="receipt" href="${e.receiptUri}" download="${e.receiptName}" target="_blank">${e.receiptName}</a></td>
+            <td class="row-actions">
+                <details m:if="trip.editable">
+                    <summary>Entfernen</summary>
+                    <button id="delete-expense-${e.id}" class="btn danger small" m:action="deleteExpense">
+                        <m:parameter name="expenseId" value="${e.id}"/>Bestätigen
+                    </button>
+                </details>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <div class="expense-form" m:if="trip.editable">
+        <h2>Ausgabe erfassen</h2>
+        <m:form binding="expense">
+            <m:global-messages/>
+            <div class="grid-3">
+                <div>
+                    <label for="expenseDate">Belegdatum</label>
+                    <input id="expenseDate" type="date" m:binding="expenseDate"/>
+                    <m:message message-for="expenseDate"/>
+                </div>
+                <div>
+                    <label for="category">Kategorie</label>
+                    <select id="category" m:binding="category">
+                        <option value="">Bitte wählen</option>
+                        <option value="Fahrtkosten">Fahrtkosten</option>
+                        <option value="Übernachtung">Übernachtung</option>
+                        <option value="Verpflegung">Verpflegung</option>
+                        <option value="Bewirtung">Bewirtung</option>
+                        <option value="Sonstiges">Sonstiges</option>
+                    </select>
+                    <m:message message-for="category"/>
+                </div>
+                <div>
+                    <label for="amount">Betrag in €</label>
+                    <input id="amount" type="number" step="0.01" min="0.01" m:binding="amount" placeholder="0,00"/>
+                    <m:message message-for="amount"/>
+                </div>
+            </div>
+            <label for="receipt">Beleg (PDF, PNG oder JPEG, max. 5 MB)</label>
+            <input id="receipt" type="file" accept="application/pdf,image/png,image/jpeg" m:binding="receipt"/>
+            <m:message message-for="receipt"/>
+            <div class="actions">
+                <button id="add-expense" type="submit" class="btn primary" m:action="addExpense">Ausgabe speichern</button>
+            </div>
+        </m:form>
+    </div>
+
+    <div class="submit-bar" m:if="trip.editable">
+        <div>
+            <strong>Einreichen</strong>
+            <div class="trip-meta">Nach dem Einreichen können Sie die Reise erst wieder ändern, wenn sie abgelehnt wurde.</div>
+        </div>
+        <button id="submit" class="btn primary" m:if="trip.submittable" m:action="submit">
+            Zur Genehmigung einreichen
+        </button>
+        <span m:if="!trip.submittable" class="trip-meta">Bitte zuerst eine Ausgabe erfassen.</span>
+    </div>
+</div>

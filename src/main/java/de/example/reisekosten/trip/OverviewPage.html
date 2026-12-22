@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:m="https://meak.dev/xsd">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Übersicht · Reisekosten</title>
+    <link rel="stylesheet" href="/css/app.css"/>
+</head>
+<body>
+<header class="topbar">
+    <div class="brand">Reisekosten</div>
+    <nav>
+        <a href="/trips.html">Meine Reisen</a>
+        <a href="/uebersicht.html" class="active">Übersicht</a>
+        <a href="/genehmigungen.html" m:if="isUserInRole('MANAGER')">Genehmigungen</a>
+    </nav>
+    <div class="user">Angemeldet als <strong>${user}</strong> <button class="btn small" m:logout="">Abmelden</button></div>
+</header>
+<main class="container">
+    <div class="card">
+        <div class="card-head">
+            <h1>Ausgaben nach Belegdatum</h1>
+            <div class="total">Summe <strong id="overview-total">${total}</strong></div>
+        </div>
+
+        <form method="get" action="/uebersicht.html" class="filter">
+            <div>
+                <label for="monat">Monat des Belegdatums</label>
+                <input id="monat" type="month" name="monat" value="${monat}"/>
+            </div>
+            <input type="hidden" name="status" value="${status}"/>
+            <div class="actions">
+                <button id="filter" type="submit" class="btn primary">Monat anwenden</button>
+                <a class="btn" href="/uebersicht.html">Zurücksetzen</a>
+            </div>
+        </form>
+        <div class="chips">
+            <span class="hint">Status der Reise:</span>
+            <a class="chip ${status == '' ? 'on' : ''}" href="/uebersicht.html?monat=${monat}">Alle</a>
+            <a class="chip ${status == 'ENTWURF' ? 'on' : ''}" href="/uebersicht.html?monat=${monat}&status=ENTWURF">Entwurf</a>
+            <a class="chip ${status == 'EINGEREICHT' ? 'on' : ''}" href="/uebersicht.html?monat=${monat}&status=EINGEREICHT">Eingereicht</a>
+            <a class="chip ${status == 'GENEHMIGT' ? 'on' : ''}" href="/uebersicht.html?monat=${monat}&status=GENEHMIGT">Genehmigt</a>
+            <a class="chip ${status == 'ABGELEHNT' ? 'on' : ''}" href="/uebersicht.html?monat=${monat}&status=ABGELEHNT">Abgelehnt</a>
+        </div>
+
+        <p m:if="isEmpty(rows)" class="empty">Keine Ausgaben für diese Auswahl.</p>
+        <table m:if="notEmpty(rows)" class="expenses" id="overview-table">
+            <thead><tr><th>Belegdatum</th><th>Reise</th><th>Kategorie</th><th>Status</th><th class="num">Betrag</th></tr></thead>
+            <tbody>
+            <tr m:repeat="row:rows">
+                <td>${row.date}</td>
+                <td>${row.destination}</td>
+                <td>${row.category}</td>
+                <td><span class="badge s-${row.status}">${row.statusLabel}</span></td>
+                <td class="num">${row.amount}</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

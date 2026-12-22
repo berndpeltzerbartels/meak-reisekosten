@@ -1,0 +1,42 @@
+<div xmlns:m="https://meak.dev/xsd" class="card">
+    <div class="card-head">
+        <h1>Meine Reisen</h1>
+        <button id="add" class="btn primary" m:frontlet="TripFormFrontlet" m:target-container="trip">
+            + Neue Reise
+        </button>
+    </div>
+
+    <p m:if="isEmpty(items)" class="empty">Noch keine Reisen erfasst.</p>
+
+    <ul class="trip-list">
+        <li m:repeat="item:items" class="trip-item">
+            <div class="trip-main">
+                <div class="trip-title">
+                    <span id="destination-${item.id}">${item.destination}</span>
+                    <span class="badge s-${item.status}" id="status-${item.id}">${item.statusLabel}</span>
+                </div>
+                <div class="trip-meta">${item.purpose} · ${item.period}</div>
+                <div class="trip-meta" m:if="notEmpty(item.decisionNote)">
+                    <span class="note">Begründung: ${item.decisionNote}</span>
+                </div>
+            </div>
+            <div class="trip-side">
+                <span class="amount" id="total-${item.id}">${item.total}</span>
+                <div class="actions">
+                    <button id="open-${item.id}" class="btn" m:frontlet="TripDetailFrontlet" m:target-container="trip">
+                        <m:parameter name="id" value="${item.id}"/>Öffnen
+                    </button>
+                    <button id="edit-${item.id}" class="btn" m:if="item.editable" m:frontlet="TripFormFrontlet" m:target-container="trip">
+                        <m:parameter name="id" value="${item.id}"/>Bearbeiten
+                    </button>
+                </div>
+                <details m:if="item.draft" class="delete">
+                    <summary>Entwurf löschen</summary>
+                    <button id="delete-${item.id}" class="btn danger" m:action="delete">
+                        <m:parameter name="id" value="${item.id}"/>Endgültig löschen
+                    </button>
+                </details>
+            </div>
+        </li>
+    </ul>
+</div>

@@ -1,0 +1,14 @@
+<div xmlns:m="https://meak.dev/xsd" class="card narrow">
+    <h2>Reise ablehnen</h2>
+    <p class="hint">Bitte nennen Sie der Mitarbeiterin bzw. dem Mitarbeiter den Grund. Die Begründung wird dort angezeigt.</p>
+    <m:form binding="rejection">
+        <m:global-messages/>
+        <label for="reason">Begründung</label>
+        <textarea id="reason" rows="4" m:binding="reason" maxlength="1000"></textarea>
+        <m:message message-for="reason"/>
+        <div class="actions">
+            <button id="confirm-reject" type="submit" class="btn danger" m:action="reject">Ablehnen</button>
+            <button id="cancel-reject" type="button" class="btn" m:action="cancel">Abbrechen</button>
+        </div>
+    </m:form>
+</div>
